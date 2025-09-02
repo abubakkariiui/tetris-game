@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="styles/gameStates.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay start-screen">
+            <div class="overlay-content">
+                <h1 class="game-title">TETRIS</h1>
+                <div class="menu-options">
+                    <button id="start-button" class="menu-button primary">START GAME</button>
+                    <button id="high-scores-button" class="menu-button">HIGH SCORES</button>
+                    <button id="instructions-button" class="menu-button">INSTRUCTIONS</button>
+                </div>
+                <div class="instructions-section" id="instructions-section" style="display: none;">
+                    <h3>How to Play</h3>
+                    <div class="controls-info">
+                        <div class="control-item">
+                            <span class="key">←/→</span>
+                            <span class="action">Move left/right</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↓</span>
+                            <span class="action">Soft drop</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">Space</span>
+                            <span class="action">Hard drop</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↑/Z</span>
+                            <span class="action">Rotate</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P/Esc</span>
+                            <span class="action">Pause</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="high-scores-section" id="high-scores-section" style="display: none;">
+                    <h3>High Scores</h3>
+                    <div class="scores-list" id="scores-list">
+                        <!-- High scores will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game UI (visible during gameplay) -->
+        <div id="game-ui" class="game-ui" style="display: none;">
+            <div class="sidebar left-sidebar">
+                <div class="next-piece-container">
+                    <h3>Next</h3>
+                    <canvas id="nextPieceCanvas" width="80" height="80"></canvas>
+                </div>
+                <div class="hold-piece-container">
+                    <h3>Hold</h3>
+                    <canvas id="holdPieceCanvas" width="80" height="80"></canvas>
+                </div>
+            </div>
+            
+            <div class="sidebar right-sidebar">
+                <div class="score-container">
+                    <div class="score-item">
+                        <label>Score</label>
+                        <span id="current-score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <label>Level</label>
+                        <span id="current-level">1</span>
+                    </div>
+                    <div class="score-item">
+                        <label>Lines</label>
+                        <span id="lines-cleared">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay pause-menu" style="display: none;">
+            <div class="overlay-content">
+                <h2>PAUSED</h2>
+                <div class="menu-options">
+                    <button id="resume-button" class="menu-button primary">RESUME</button>
+                    <button id="restart-button" class="menu-button">RESTART</button>
+                    <button id="menu-button" class="menu-button">MAIN MENU</button>
+                </div>
+                <div class="pause-instructions">
+                    <p>Press <kbd>P</kbd> or <kbd>Esc</kbd> to resume</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="overlay game-over-screen" style="display: none;">
+            <div class="overlay-content">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <label>Final Score</label>
+                        <span id="final-score" class="final-score-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Level Reached</label>
+                        <span id="final-level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Lines Cleared</label>
+                        <span id="final-lines">0</span>
+                    </div>
+                    <div class="high-score-notice" id="high-score-notice" style="display: none;">
+                        <span class="new-high-score">🏆 NEW HIGH SCORE! 🏆</span>
+                    </div>
+                </div>
+                <div class="menu-options">
+                    <button id="play-again-button" class="menu-button primary">PLAY AGAIN</button>
+                    <button id="back-to-menu-button" class="menu-button">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="src/storage.js"></script>
+    <script type="module" src="src/highScores.js"></script>
+    <script type="module" src="src/gameState.js"></script>
+    <script type="module" src="src/stateManager.js"></script>
+    <script type="module" src="src/ui/overlayManager.js"></script>
+    <script type="module" src="src/gameLoop.js"></script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
