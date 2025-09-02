@@ -1,9 +1,9 @@
 ---
 name: tetris-game
-status: backlog
+status: in-progress
 created: 2025-09-01T10:33:02Z
-updated: 2025-09-01T10:45:48Z
-progress: 0%
+updated: 2025-09-02T02:33:59Z
+progress: 11%
 prd: .claude/prds/tetris-game.md
 github: https://github.com/abubakkariiui/tetris-game/issues/2
 ---
@@ -147,7 +147,7 @@ High-level task categories that will be created:
 - [ ] #4 - Line Clearing (parallel: false)
 - [ ] #5 - Scoring & Progression (parallel: false)
 - [ ] #8 - Input Controls (parallel: false)
-- [ ] #3 - Game States (parallel: false)
+- [x] #3 - Game States (parallel: false) - COMPLETED
 - [ ] #7 - Visual Polish (parallel: true)
 - [ ] #11 - Testing & QA (parallel: false)
 
